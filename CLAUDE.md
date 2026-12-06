@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Puzzlehelfer is an installable PWA that photographs jigsaw pieces and tells
+Puzzle is an installable PWA that photographs jigsaw pieces and tells
 where each belongs and how to turn it. Vanilla JS, no build step, OpenCV.js
 (custom SIMD build in `vendor/`) in a web worker; everything runs on the
 device. Deployed to https://puzzle.krisperapps.de/ from `main`. Target devices
@@ -45,7 +45,7 @@ small machines; delete temporary Chrome profiles afterwards.
   (`analyzeScene` per photo, `solve` over all photos), `geom.js`, `stitch.js`
   (photo overlap), `track.js` (sweep tracking), `puzzles.js` (key layout of
   the stored puzzles, list texts; no database access).
-- `sw.js`: offline cache named `puzzlehelfer-<version>`; cleanup only touches
+- `sw.js`: offline cache named `puzzle-<version>`; cleanup only touches
   this prefix (the app used to share its origin with other apps).
 - `tools/`: `synth.py` (synthetic scenes with known truth), `eval.mjs`
   (`loadCore`, `loadImage` for Node experiments), `bench.mjs`,
@@ -68,7 +68,7 @@ small machines; delete temporary Chrome profiles afterwards.
 - The analysis phase (`analyzeScene`) and the solve phase (`solve`) are
   separate: solve-only changes can reuse cached analyses, analysis changes
   need fresh ones (piece indices then change).
-- `app.js` and `worker.js` both open IndexedDB `puzzlehelfer` at version 1;
+- `app.js` and `worker.js` both open IndexedDB `puzzle` at version 1;
   change both together. Cached analyses are keyed by app version, file,
   reference/corners and grid. Everything of a puzzle is stored under
   `<id>/...` (layout and migration: `core/puzzles.js`; the worker gets the

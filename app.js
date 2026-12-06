@@ -97,7 +97,7 @@ function restoreScene(s) {
 
 // ---------- Storage (IndexedDB) ----------
 const db = new Promise((resolve, reject) => {
-  const r = indexedDB.open('puzzlehelfer', 1);
+  const r = indexedDB.open('puzzle', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('kv');
   r.onsuccess = () => resolve(r.result);
   r.onerror = () => reject(r.error);
@@ -3087,7 +3087,7 @@ $('export-attempts').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(state.attempts, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `puzzlehelfer-versuche-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.json`;
+  a.download = `puzzle-versuche-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });

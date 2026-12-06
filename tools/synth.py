@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Synthetic test data for Puzzlehelfer.
+"""Synthetic test data for Puzzle.
 
 Cuts an image into puzzle pieces and renders a box photo (reference.jpg), a table
 photo with loose (and optionally partly assembled) pieces (scene.jpg) and the exact
 ground truth (truth.json).
 
 Example:
-  python3 tools/synth.py --image picture.jpg --pieces 100 --seed 1 --out ~/.cache/puzzlehelfer-work/x
+  python3 tools/synth.py --image picture.jpg --pieces 100 --seed 1 --out ~/.cache/puzzle-work/x
 """
 
 import argparse

@@ -107,7 +107,7 @@ const viewMax = (size, s) => Math.round(Math.min(2400, Math.max(1200, 0.75 * s.s
 // app's key (version, file) and the reference and grid they were made with.
 const db = new Promise((resolve) => {
   if (!self.indexedDB) return resolve(null);
-  const r = indexedDB.open('puzzlehelfer', 1);
+  const r = indexedDB.open('puzzle', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('kv');
   r.onsuccess = () => resolve(r.result);
   r.onerror = () => resolve(null);

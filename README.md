@@ -1,4 +1,4 @@
-# Puzzlehelfer
+# Puzzle
 
 [![CI](https://github.com/michaelkrisper/puzzle/actions/workflows/ci.yml/badge.svg)](https://github.com/michaelkrisper/puzzle/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/v/tag/michaelkrisper/puzzle?sort=semver&label=version)](https://github.com/michaelkrisper/puzzle/releases)

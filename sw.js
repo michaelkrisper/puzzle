@@ -5,7 +5,7 @@ const VERSION = 'v0.5.5';
 // The cache name carries the app's prefix and cleanup only touches this
 // app's caches (the app used to share an origin, and thus one CacheStorage,
 // with other apps).
-const PREFIX = 'puzzlehelfer-';
+const PREFIX = 'puzzle-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
   './',
