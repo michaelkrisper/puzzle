@@ -10,7 +10,7 @@ import { evaluate } from '../tools/eval.mjs';
 const root = join(import.meta.dirname, '..');
 
 test('24 loose pieces: place and rotation', { timeout: 180000 }, async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'puzzlehelfer-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'puzzle-test-'));
   try {
     const gen = spawnSync('python3', [
       join(root, 'tools/synth.py'),
@@ -35,7 +35,7 @@ test('24 loose pieces: place and rotation', { timeout: 180000 }, async () => {
 });
 
 test('half-finished puzzle in photo: board and gaps', { timeout: 180000 }, async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'puzzlehelfer-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'puzzle-test-'));
   try {
     const gen = spawnSync('python3', [
       join(root, 'tools/synth.py'),

@@ -1,5 +1,5 @@
 // Several puzzles on one device: how their data is laid out in the
-// database (store 'kv' of IndexedDB 'puzzlehelfer', shared by app.js and
+// database (store 'kv' of IndexedDB 'puzzle', shared by app.js and
 // worker.js) and what is shown about them in the list. No database access
 // here, so that Node can test it.
 //

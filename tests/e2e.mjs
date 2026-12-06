@@ -18,12 +18,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const port = 8794;
 const cdpPort = 9337;
 let base = process.argv[2];
-const out = process.argv[3] ?? join(tmpdir(), 'puzzlehelfer-shots');
+const out = process.argv[3] ?? join(tmpdir(), 'puzzle-shots');
 mkdirSync(out, { recursive: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const work = mkdtempSync(join(tmpdir(), 'puzzlehelfer-e2e-'));
-const profile = mkdtempSync(join(tmpdir(), 'puzzlehelfer-chrome-'));
+const work = mkdtempSync(join(tmpdir(), 'puzzle-e2e-'));
+const profile = mkdtempSync(join(tmpdir(), 'puzzle-chrome-'));
 const fx = join(work, 'fx');
 // E2E_PARTIAL=1: half-finished puzzle in the photo, arrows point to the places.
 const partial = !!process.env.E2E_PARTIAL;
