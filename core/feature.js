@@ -16,7 +16,8 @@
     },
     {
       name: 'BRISK',
-      make: (cv, forRef) => new cv.BRISK(forRef ? 35 : 20, 3, 1.0),
+      // OpenCV 5 moved BRISK to opencv_contrib (namespace xfeatures2d).
+      make: (cv, forRef) => new cv.xfeatures2d_BRISK(forRef ? 35 : 20, 3, 1.0),
       norm: (cv) => cv.NORM_HAMMING,
     },
   ];
