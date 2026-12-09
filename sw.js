@@ -57,5 +57,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  // The Android app lies under /app/ behind Basic-Auth; a 401 answered by the
+  // service worker gets no password prompt, so leave it to the browser.
+  if (new URL(e.request.url).pathname.startsWith('/app/')) return;
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
 });
